@@ -45,7 +45,7 @@ Les commandes s'appuient sur un fichier de profil JSON qui regroupe la configura
 Affiche les informations du broker AMQP (version, uptime, connexions, queues…).
 
 ```bash
-krosoft info --profile ./mon-profil.json
+krosoft-amqp info --profile ./mon-profil.json
 ```
 
 ```
@@ -62,7 +62,7 @@ Mémoire totale  : 1 073 741 824 bytes
 Liste les statistiques de toutes les queues du broker.
 
 ```bash
-krosoft queues --list --profile ./mon-profil.json
+krosoft-amqp queues --list --profile ./mon-profil.json
 ```
 
 ### `messages`
@@ -70,7 +70,7 @@ krosoft queues --list --profile ./mon-profil.json
 Liste les messages présents dans une file AMQP (parcours non destructif via Jolokia). Affiche pour chaque message son `messageID`, sa date, sa taille et son `correlation_id`.
 
 ```bash
-krosoft messages --profile ./mon-profil.json --queue MA_QUEUE_1
+krosoft-amqp messages --profile ./mon-profil.json --queue MA_QUEUE_1
 ```
 
 ```
@@ -87,7 +87,7 @@ Total : 2 message(s)
 Télécharge localement le body complet d'un message identifié par son `messageID`. Le `correlation_id` est d'abord résolu via Jolokia, puis le body complet est récupéré via AMQP (browse non destructif — le message reste dans la file).
 
 ```bash
-krosoft message --profile ./mon-profil.json --queue MA_QUEUE_1 --id ID:broker-42 --out ./dumps/message.json
+krosoft-amqp message --profile ./mon-profil.json --queue MA_QUEUE_1 --id ID:broker-42 --out ./dumps/message.json
 ```
 
 | Option | Raccourci | Requis | Description |
@@ -103,7 +103,7 @@ krosoft message --profile ./mon-profil.json --queue MA_QUEUE_1 --id ID:broker-42
 Arrête les containers définis dans le profil, purge les files AMQP, puis redémarre les containers.
 
 ```bash
-krosoft reset --profile ./mon-profil.json
+krosoft-amqp reset --profile ./mon-profil.json
  .\src\Krosoft.Amqp.CLI\bin\Debug\net9.0\Krosoft.Amqp.CLI.exe reset --profile ./files/test.json
 ```
 

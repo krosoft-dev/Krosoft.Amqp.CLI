@@ -1,0 +1,11 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    uses: krosoft-dev/Krosoft.DevOps.GitHub/.github/workflows/dotnet-build.yml@main

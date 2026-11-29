@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType><PackAsTool>true</PackAsTool>
-	  <ToolCommandName>krosoft</ToolCommandName>
+	  <ToolCommandName>krosoft-amqp</ToolCommandName>
 	  <PackageOutputPath>../../publish</PackageOutputPath>
   </PropertyGroup>
   <ItemGroup>
